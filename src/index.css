@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Lobster Two", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-espresso: #1c0c05;
+  --color-wood-dark: #2c1408;
+  --color-wood-mid: #47210d;
+  --color-wood-light: #622f13;
+  --color-gold: #ffca28;
+  --color-gold-deep: #f2a10d;
+  --color-cream: #fff5e0;
+  --color-cream-warm: #fae2b3;
+  --color-cream-edge: #f3c984;
+  --color-bakery-green: #2c9f11;
+  --color-bakery-green-dark: #196b08;
+  --color-tag-red: #d31919;
+  --color-tag-red-dark: #940b0b;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #160903;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Textura realista de madeira escura rústica */
+.wood-surface {
+  background-color: #2b1307;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(168, 86, 26, 0.24) 0%, transparent 55%),
+    repeating-linear-gradient(
+      179deg,
+      rgba(255, 198, 120, 0.03) 0px,
+      rgba(255, 198, 120, 0.03) 2px,
+      rgba(0, 0, 0, 0.09) 2px,
+      rgba(0, 0, 0, 0.09) 5px,
+      transparent 5px,
+      transparent 11px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      rgba(95, 43, 14, 0.28) 0px,
+      rgba(43, 19, 7, 0.42) 34px,
+      rgba(18, 7, 2, 0.55) 36px,
+      rgba(74, 32, 10, 0.24) 70px
+    ),
+    linear-gradient(180deg, #321608 0%, #241006 50%, #2a1207 100%);
+}
+
+/* Painel creme artesanal das categorias (idêntico à referência) */
+.cream-panel {
+  background:
+    radial-gradient(ellipse at 50% 50%, #fff7e6 0%, #fde8bf 72%, #f5cf8f 100%);
+  box-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 0.8),
+    inset 0 -3px 10px rgba(186, 118, 28, 0.22),
+    0 6px 18px rgba(0, 0, 0, 0.42);
+}
+
+/* Botão dourado brilhante de pedido */
+.btn-gold {
+  background: linear-gradient(180deg, #ffd84d 0%, #f9b218 55%, #e89108 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -2px 0 rgba(145, 78, 0, 0.35),
+    0 6px 16px rgba(0, 0, 0, 0.42);
+}
+
+.btn-gold:hover {
+  filter: brightness(1.04);
+}
+
+.btn-gold:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+/* Botão verde brilhante (Aberto / WhatsApp) */
+.btn-green {
+  background: linear-gradient(180deg, #3ec11a 0%, #28950e 58%, #1c6e07 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(196, 255, 168, 0.55),
+    inset 0 -2px 0 rgba(10, 56, 0, 0.4),
+    0 6px 16px rgba(0, 0, 0, 0.42);
+}
+
+.btn-green:hover {
+  filter: brightness(1.06);
+}
+
+.btn-green:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+/* Etiqueta vermelha costurada "Aproveite!" */
+.promo-tag {
+  background: linear-gradient(160deg, #e52020 0%, #bc1010 60%, #920a0a 100%);
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 178, 178, 0.45);
+}
+
+/* Oculta scrollbar mantendo toque e arraste suaves */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Sombra sutil para texto em fundos fotográficos */
+.text-shadow-hero {
+  text-shadow: 0 2px 10px rgba(16, 6, 1, 0.85);
+}
+
+.text-shadow-logo {
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.65);
+}
+
+/* Suave movimento de vapor nos pães da capa */
+@keyframes steam-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scaleX(0.95);
+  }
+  40% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28px) scaleX(1.15);
+  }
+}
+
+.steam-wisp {
+  animation: steam-rise 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .steam-wisp {
+    animation: none;
+    opacity: 0;
+  }
+}

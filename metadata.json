@@ -1,0 +1,6 @@
+{
+  "name": "Pão da Vila — Padaria & Cafeteria",
+  "description": "Site oficial da padaria artesanal Pão da Vila. Pães fresquinhos, salgados, bolos, doces e ofertas da semana com pedido rápido pelo WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
